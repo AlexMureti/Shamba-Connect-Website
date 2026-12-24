@@ -1,10 +1,13 @@
 "use client"
 
+import { usePathname } from "next/navigation"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { MessageCircleQuestion, X, Send, Phone } from "lucide-react"
 
 const WHATSAPP = "https://wa.me/254725684352"
 const NUDGE_KEY = "sc-assistant-nudge-dismissed"
+/** On a phone the nudge would cover the fields someone is filling in. */
+const NO_NUDGE = ["/contact", "/book-consultation"]
 
 /** Openers that name what we actually sell, so the panel earns its place. */
 const STARTERS = [
@@ -75,6 +78,7 @@ export function ShambaAssistant() {
   // lookup pass for a conversation.
   const [mode, setMode] = useState<"live" | "catalogue">("live")
   const [nudge, setNudge] = useState(false)
+  const quiet = NO_NUDGE.includes(usePathname())
 
   const endRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -87,7 +91,7 @@ export function ShambaAssistant() {
    * widget becomes the thing people close before they read anything.
    */
   useEffect(() => {
-    if (open) return
+    if (open || quiet) return
     try {
       if (localStorage.getItem(NUDGE_KEY)) return
     } catch {
@@ -102,7 +106,7 @@ export function ShambaAssistant() {
     }
     window.addEventListener("scroll", onScroll, { passive: true })
     return () => window.removeEventListener("scroll", onScroll)
-  }, [open])
+  }, [open, quiet])
 
   const dismissNudge = useCallback(() => {
     setNudge(false)
@@ -204,7 +208,7 @@ export function ShambaAssistant() {
 
   return (
     <>
-      {nudge && !open && (
+      {nudge && !open && !quiet && (
         <div className="fixed bottom-60 right-4 z-50 max-w-[16rem] rounded-2xl rounded-br-sm border border-border bg-card p-4 shadow-xl md:bottom-40 md:right-6">
           <button
             onClick={dismissNudge}

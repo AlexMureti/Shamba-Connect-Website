@@ -25,4 +25,4 @@ npm run dev
 
 ## Status
 
-Live since January 2026, last updated September 2026. Checkout is a prefilled WhatsApp message by design; the contact, consultation, login and register forms have no backend yet, and `/admin/blog` is a client-side shell. The impact figures still differ between pages (see `NUMBERS-TO-CONFIRM.md`).
+Live since January 2026, last updated September 2026. Checkout and the contact and consultation forms open a prefilled WhatsApp message by design; the login and register forms have no backend yet, and `/admin/blog` is a client-side shell. The impact figures still differ between pages (see `NUMBERS-TO-CONFIRM.md`).
